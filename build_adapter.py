@@ -83,8 +83,9 @@ def cmake_build_ur(
     # UR CMake options
     cmake_args = [
         "cmake",
-        "-S", str(ur_src),
-        "-B", str(build_dir),
+        "..",
+        # "-S", str(ur_src),
+        # "-B", str(build_dir),
         "-DUR_BUILD_TESTS=OFF",
         "-DUR_ENABLE_TRACING=ON",
         "-DUR_BUILD_ADAPTER_OPENCL=ON",
