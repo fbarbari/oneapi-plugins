@@ -51,6 +51,7 @@ def cmake_build_ur(
     clean: bool,
     cc: str,
     cxx: str,
+    extra_cmake_args=(),
 ):
     ur_src = llvm_dir / "unified-runtime"
     if not ur_src.exists():
@@ -95,6 +96,7 @@ def cmake_build_ur(
         f"-DCMAKE_INSTALL_PREFIX={install_prefix}",
         f"-DCMAKE_C_COMPILER={cc_path}",
         f"-DCMAKE_CXX_COMPILER={cxx_path}",
+        *extra_cmake_args,
     ]
 
     # Drop CC/CXX so nothing downstream (e.g. ExternalProject/FetchContent)
@@ -193,6 +195,8 @@ def main():
                     help="C compiler for UR (default: gcc; GCC/Clang only, nvc is not supported)")
     ap.add_argument("--cxx", default="g++",
                     help="C++ compiler for UR (default: g++; GCC/Clang only, nvc++ is not supported)")
+    ap.add_argument("--cmake-arg", action="append", default=[],
+                    help="Extra argument passed to cmake (repeatable), e.g. -DCMAKE_C_FLAGS=...")
 
     ap.add_argument("--stub", required=True,
                     help="Path to installer stub script (must contain __PAYLOAD_B64_BELOW__)")
@@ -257,6 +261,7 @@ def main():
         clean=args.clean,
         cc=args.cc,
         cxx=args.cxx,
+        extra_cmake_args=args.cmake_arg,
     )
 
     # Payload + installer
